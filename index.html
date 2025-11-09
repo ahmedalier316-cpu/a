@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بحث القبول الجامعي - العراق</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --primary-color: #1a73e8;
+      --secondary-color: #4285f4;
+      --accent-color: #34a853;
+      --danger-color: #ea4335;
+      --warning-color: #fbbc05;
+      --dark-color: #202124;
+      --light-color: #f8f9fa;
+      --shadow: 0 2px 10px rgba(0,0,0,0.1);
+      --shadow-hover: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+      color: var(--dark-color);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .logo i {
+      margin-left: 10px;
+      font-size: 1.8rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .main-container {
+      display: flex;
+      flex: 1;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: white;
+      box-shadow: var(--shadow);
+      padding: 20px 0;
+      position: fixed;
+      top: 70px;
+      right: -250px;
+      height: calc(100vh - 70px);
+      overflow-y: auto;
+      transition: transform 0.3s ease;
+      z-index: 1000;
+    }
+    
+    .sidebar.active {
+      transform: translateX(-250px);
+    }
+    
+    .floating-menu-btn {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      width: 50px;
+      height: 50px;
+      background-color: var(--accent-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-hover);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+    
+    .floating-menu-btn:hover {
+      background-color: #2e8b47;
+      transform: scale(1.1);
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .menu-item {
+      margin-bottom: 5px;
+    }
+
+    .menu-link {
+      display: flex;
+      align-items: center;
+      padding: 15px 20px;
+      color: var(--dark-color);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border-right: 3px solid transparent;
+    }
+
+    .menu-link:hover, .menu-link.active {
+      background-color: rgba(26, 115, 232, 0.1);
+      border-right-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+
+    .menu-link i {
+      margin-left: 10px;
+      font-size: 1.2rem;
+    }
+
+    .content {
+      flex: 1;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      color: var(--primary-color);
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: #5f6368;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .search-container {
+      background-color: var(--light-color);
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 30px;
+    }
+
+    .search-section {
+      margin-bottom: 30px;
+    }
+
+    .search-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      color: var(--primary-color);
+      font-size: 1.3rem;
+      font-weight: 500;
+    }
+
+    .section-title i {
+      margin-left: 10px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    input, select {
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      flex: 1;
+      min-width: 200px;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+    }
+
+    button {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: var(--secondary-color);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .results-container {
+      margin-top: 30px;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      padding: 0 10px;
+    }
+
+    .results-count {
+      color: var(--dark-color);
+      font-weight: 500;
+    }
+
+    .export-btn {
+      background-color: var(--accent-color);
+      font-size: 14px;
+      padding: 8px 15px;
+    }
+
+    .export-btn:hover {
+      background-color: #2e8b47;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background-color: var(--primary-color);
+      color: white;
+      font-weight: 500;
+      position: sticky;
+      top: 0;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) {
+      background-color: rgba(248, 249, 250, 0.5);
+    }
+
+    tr:hover {
+      background-color: rgba(26, 115, 232, 0.05);
+    }
+
+    .no-results {
+      color: var(--danger-color);
+      margin-top: 20px;
+      padding: 20px;
+      background-color: rgba(234, 67, 53, 0.1);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .spinner {
+      border: 4px solid rgba(26, 115, 232, 0.1);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border-left-color: var(--primary-color);
+      animation: spin 1s linear infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 15px 20px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      z-index: 1000;
+      transform: translateX(120%);
+      transition: transform 0.3s ease;
+    }
+
+    .notification.show {
+      transform: translateX(0);
+    }
+
+    .notification.success {
+      background-color: var(--accent-color);
+    }
+
+    .notification.error {
+      background-color: var(--danger-color);
+    }
+
+    .notification.info {
+      background-color: var(--primary-color);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+      gap: 10px;
+    }
+
+    .page-btn {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      background-color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .page-btn:hover {
+      background-color: var(--light-color);
+    }
+
+    .page-btn.active {
+      background-color: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    .guide-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 15px;
+      background-color: var(--light-color);
+      border-radius: 8px;
+      color: var(--dark-color);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border-right: 3px solid transparent;
+    }
+
+    .guide-link:hover {
+      background-color: rgba(26, 115, 232, 0.1);
+      border-right-color: var(--primary-color);
+      color: var(--primary-color);
+      transform: translateX(-5px);
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 25px;
+      background-color: var(--primary-color);
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .download-btn:hover {
+      background-color: var(--secondary-color);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .guide-section {
+      margin-bottom: 30px;
+      background-color: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .guide-title {
+      color: var(--primary-color);
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      border-bottom: 2px solid var(--light-color);
+      padding-bottom: 10px;
+    }
+
+    .guide-content {
+      line-height: 1.8;
+    }
+
+    .guide-content ul {
+      padding-right: 20px;
+      margin: 15px 0;
+    }
+
+    .guide-content li {
+      margin-bottom: 10px;
+    }
+
+    .contact-form {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .form-group-full {
+      margin-bottom: 20px;
+    }
+
+    .form-group-full label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .form-group-full input,
+    .form-group-full textarea {
+      width: 100%;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        right: -250px;
+        height: 100vh;
+        z-index: 200;
+        padding-top: 70px;
+      }
+
+      .sidebar.active {
+        transform: translateX(-250px);
+      }
+
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 150;
+      }
+
+      .overlay.active {
+        display: block;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .container {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .form-group {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      input, select, button {
+        width: 100%;
+        min-width: unset;
+      }
+
+      table {
+        font-size: 0.9rem;
+      }
+
+      th, td {
+        padding: 10px 5px;
+      }
+    }
+    
+    .social-media-links {
+      margin-top: 25px;
+    }
+    
+    .social-media-links h3 {
+      margin-bottom: 15px;
+      color: var(--dark-color);
+    }
+    
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+    }
+    
+    .social-icon {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .social-icon.instagram {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    }
+    
+    .social-icon.telegram {
+      background-color: #0088cc;
+    }
+    
+    .social-icon:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+    
+    .social-icon i {
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <i class="fas fa-graduation-cap"></i>
+      <span>منصة القبول الجامعي</span>
+    </div>
+
+  </header>
+
+  <div class="main-container">
+    <div class="floating-menu-btn" id="floatingMenuBtn">
+      <i class="fas fa-bars"></i>
+    </div>
+    
+    <aside class="sidebar" id="sidebar">
+      <ul class="sidebar-menu">
+        <li class="menu-item">
+          <a href="#" class="menu-link active" data-page="search">
+            <i class="fas fa-search"></i>
+            <span>البحث الجامعي</span>
+          </a>
+        </li>
+
+        <li class="menu-item">
+          <a href="#" class="menu-link" data-page="private-guide">
+            <i class="fas fa-user-graduate"></i>
+            <span>دليل الطالب الأهلي</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#" class="menu-link" data-page="limits">
+            <i class="fas fa-chart-bar"></i>
+            <span>الحدود الدنيا</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#" class="menu-link" data-page="guide">
+            <i class="fas fa-book-open"></i>
+            <span>دليل الطالب</span>
+          </a>
+        </li>
+        <li class="menu-item">
+          <a href="#" class="menu-link" data-page="contact">
+            <i class="fas fa-envelope"></i>
+            <span>تواصل معنا</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <main class="content">
+      <!-- صفحة البحث الجامعي -->
+      <div id="search" class="page active">
+        <div class="container">
+          <h1><i class="fas fa-search"></i> بحث القبول في الجامعات العراقية</h1>
+          <p class="subtitle">ابحث حسب المعدل والفرع أو باسم الجامعة</p>
+
+          <div class="search-container">
+            <div class="search-section">
+              <h3 class="section-title">
+                <i class="fas fa-calculator"></i> البحث بالمعدل والفرع
+              </h3>
+              <div class="form-group">
+                <input type="number" id="avg" placeholder="أدخل المعدل (مثال: 90)" min="50" max="100" step="0.01">
+                <select id="branch">
+                  <option value="">اختر الفرع</option>
+                  <option value="علمي">علمي</option>
+                  <option value="ادبي">ادبي</option>
+                </select>
+                <button onclick="searchByAvg()">
+                  <i class="fas fa-search"></i> بحث بالمعدل
+                </button>
+              </div>
+            </div>
+
+            <hr>
+
+            <div class="search-section">
+              <h3 class="section-title">
+                <i class="fas fa-university"></i> البحث باسم الجامعة أو الكلية
+              </h3>
+              <div class="form-group">
+                <input type="text" id="uniName" placeholder="اكتب اسم الجامعة أو الكلية">
+                <button onclick="searchByName()">
+                  <i class="fas fa-search"></i> بحث بالاسم
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-container">
+            <div class="results-header">
+              <div class="results-count" id="resultsCount">0 نتيجة</div>
+              <button class="export-btn" id="exportBtn" onclick="exportResults()" style="display: none;">
+                <i class="fas fa-file-pdf"></i> حفظ النتائج
+              </button>
+            </div>
+            <div id="result"></div>
+            <div class="pagination" id="pagination"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- صفحة دليل الطالب -->
+      <div id="student-guide" class="page">
+        <div class="container">
+          <h1><i class="fas fa-book"></i> دليل الطالب</h1>
+          <p class="subtitle">كل ما تحتاج معرفته عن القبول الجامعي في العراق</p>
+
+          <div class="guide-section">
+            <h2 class="guide-title">مقدمة عن القبول الجامعي</h2>
+            <div class="guide-content">
+              <p>القبول الجامعي في العراق هو عملية تنسيق تتم عبر وزارة التعليم العالي والبحث العلمي لتحديد قبول الطلاب في الجامعات الحكومية والكليات بناءً على معدلاتهم في الامتحانات الوزارية والفروع الدراسية.</p>
+            </div>
+          </div>
+
+          <div class="guide-section">
+            <h2 class="guide-title">الفرع الدراسي والتخصصات المتاحة</h2>
+            <div class="guide-content">
+              <p>تنقسم الفروع الدراسية في العراق إلى:</p>
+              <ul>
+                <li><strong>الفرع العلمي:</strong> يتيح للطلاب الالتحاق بالكليات الطبية والهندسية والعلوم.</li>
+                <li><strong>الفرع الأحيائي:</strong> يتيح للطلاب الالتحاق بالكليات الطبية والعلوم الصحية.</li>
+                <li><strong>الفرع التطبيقي:</strong> يتيح للطلاب الالتحاق بالكليات الهندسة والعلوم التطبيقية.</li>
+                <li><strong>الفرع الأدبي:</strong> يتيح للطلاب الالتحاق بالكليات الإنسانية والقانونية والإدارية.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="guide-section">
+            <h2 class="guide-title">آلية القبول الجامعي</h2>
+            <div class="guide-content">
+              <p>تتم عملية القبول الجامعي في العراق عبر الخطوات التالية:</p>
+              <ul>
+                <li>أداء الامتحانات الوزارية للصف السادس الإعدادي.</li>
+                <li>إعلان النتائج وتوزيع الطلاب على الفروع الدراسية.</li>
+                <li>تقديم طلبات الالتحاق بالجامعات والكليات عبر بوابة القبول الإلكتروني.</li>
+                <li>إعلان نتائج القبول النهائية وتوزيع الطلاب على الجامعات والكليات.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="guide-section">
+            <h2 class="guide-title">نصائح للطلاب</h2>
+            <div class="guide-content">
+              <ul>
+                <li>التحضير الجيد للامتحانات الوزارية للحصول على معدل عالٍ.</li>
+                <li>اختيار الفرع الدراسي المناسب بناءً على القدرات والميول.</li>
+                <li>الاطلاع على دليل القبول الجامعي ومعرفة شروط القبول في الجامعات المختلفة.</li>
+                <li>التقديم في الوقت المحدد عبر بوابة القبول الإلكتروني.</li>
+                <li>متابعة الإعلانات الرسمية لوزارة التعليم العالي والبحث العلمي.</li>
+              </ul>
+            </div>
+          </div>
+          
+
+        </div>
+      </div>
+
+      <!-- صفحة دليل الطالب الأهلي -->
+      <div id="private-guide" class="page">
+        <div class="container">
+          <h1><i class="fas fa-user-graduate"></i> دليل الطالب الأهلي</h1>
+          <p class="subtitle">كل ما تحتاج معرفته عن القبول في الجامعات الأهلية في العراق</p>
+
+          <div class="guide-section">
+            <h2 class="guide-title">تحميل الدليل الإرشادي الأهلي</h2>
+            <div class="guide-content">
+              <p>لتحميل الدليل الإرشادي الأهلي الذي يحتوي على جميع ضوابط التقديم وقوانين التعليم الأهلي ومعدلات التقديم والفروع التي يمكنها التقديم لكل قسم، اضغط على الرابط التالي:</p>
+              <div style="margin-top: 20px; text-align: center;">
+                <a href="https://drive.google.com/file/d/19YuHsdBULgNWp0j9nWM3Ad5hm_dyxOO_/view?usp=sharing" target="_blank" class="download-btn">
+                  <i class="fas fa-download"></i> تحميل الدليل الإرشادي الأهلي
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-section">
+            <h2 class="guide-title">مقدمة عن الجامعات الأهلية</h2>
+            <div class="guide-content">
+              <p>الجامعات الأهلية في العراق هي مؤسسات تعليمية خاصة توفر فرصاً تعليمية بديلة للطلاب الذين لا يتمكنون من الالتحاق بالجامعات الحكومية أو يرغبون في الحصول على تعليم عالي الجودة بتكاليف معقولة.</p>
+            </div>
+          </div>
+
+          <div class="guide-section">
+            <h2 class="guide-title">مميزات الجامعات الأهلية</h2>
+            <div class="guide-content">
+              <ul>
+                <li>توفير فرص تعليمية للطلاب الذين لا يتمكنون من الالتحاق بالجامعات الحكومية.</li>
+                <li>تنويع التخصصات الدراسية وتقديم برامج حديثة ومتطورة.</li>
+                <li>توفير بيئة تعليمية حديثة ومجهزة بأحدث التقنيات.</li>
+                <li>توفير فرص للتعاون مع الجامعات العالمية.</li>
+                <li>توفير فرص عمل للخريجين من خلال شبكة العلاقات مع الشركات والمؤسسات.</li>
+              </ul>
+            </div>
+          </div>
+
+
+
+          <div class="guide-section">
+            <h2 class="guide-title">نصائح للطلاب الراغبين في الالتحاق بالجامعات الأهلية</h2>
+            <div class="guide-content">
+              <ul>
+                <li>التحقق من اعتماد الجامعة من وزارة التعليم العالي والبحث العلمي.</li>
+                <li>الاطلاع على برامج الجامعة والتخصصات المتاحة.</li>
+                <li>مقارنة الرسوم الدراسية بين الجامعات المختلفة.</li>
+                <li>الاستفسار عن الخدمات الطلابية المتاحة في الجامعة.</li>
+                <li>زيارة الجامعة والتعرف على المرافق والبيئة التعليمية.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- صفحة الحدود الدنيا -->
+      <div id="limits" class="page">
+        <div class="container">
+          <h1><i class="fas fa-chart-bar"></i> الحدود الدنيا للقبول الجامعي</h1>
+          <p class="subtitle">الحدود الدنيا للقبول في الجامعات العراقية</p>
+
+          <div class="guide-section">
+            <h2 class="guide-title">تحميل الحدود الدنيا</h2>
+            <div class="guide-content">
+              <p>لتحميل ملف الحدود الدنيا للقبول الجامعي، اضغط على الرابط التالي:</p>
+              <div style="margin-top: 20px; text-align: center;">
+                <a href="https://drive.google.com/file/d/1Nn2JTa0_69uXCBh-htgn5ppZLJb5Oevc/view?usp=sharing" target="_blank" class="download-btn">
+                  <i class="fas fa-download"></i> تحميل الحدود الدنيا
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-section">
+            <h2 class="guide-title">معلومات إضافية</h2>
+            <div class="guide-content">
+              <p>الحدود الدنيا هي أدنى المعدلات المطلوبة للقبول في الجامعات والكليات المختلفة، وتتغير هذه الحدود سنوياً بناءً على:</p>
+              <ul>
+                <li>عدد المقاعد المتاحة في كل جامعة وكلية</li>
+                <li>معدلات الطلاب المتقدمين</li>
+                <li>سياسات وزارة التعليم العالي</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- صفحة دليل الطالب -->
+      <div id="guide" class="page">
+        <div class="container">
+          <h1><i class="fas fa-book-open"></i> دليل الطالب</h1>
+          <p class="subtitle">الدليل الشامل للطلاب الراغبين في الالتحاق بالجامعات العراقية</p>
+
+          <div class="guide-section">
+            <h2 class="guide-title">تحميل دليل الطالب</h2>
+            <div class="guide-content">
+              <p>لتحميل دليل الطالب الشامل، اضغط على الرابط التالي:</p>
+              <div style="margin-top: 20px; text-align: center;">
+                <a href="https://drive.google.com/file/d/1g-SwMuylRizqe7kLXTsrl6t48W1jsfzN/view?usp=sharing" target="_blank" class="download-btn">
+                  <i class="fas fa-download"></i> تحميل دليل الطالب
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-section">
+            <h2 class="guide-title">محتويات الدليل</h2>
+            <div class="guide-content">
+              <p>يحتوي دليل الطالب على معلومات شاملة حول:</p>
+              <ul>
+                <li>آلية القبول الجامعي</li>
+                <li>الفرع الدراسي والتخصصات المتاحة</li>
+                <li>شروط القبول في الجامعات المختلفة</li>
+                <li>الحدود الدنيا للقبول</li>
+                <li>نصائح للطلاب</li>
+                <li>معلومات عن الجامعات والكليات</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- صفحة تواصل معنا -->
+      <div id="contact" class="page">
+        <div class="container">
+          <h1><i class="fas fa-envelope"></i> للاستفسار تواصل معنا</h1>
+          <p class="subtitle">نرحب بأسئلتك واقتراحاتك</p>
+
+          <div class="guide-section">
+            <div class="guide-content">
+              <div class="social-media-links">
+                <h3>تواصل معنا عبر وسائل التواصل الاجتماعي:</h3>
+                <div class="social-icons">
+                  <a href="https://www.instagram.com/ah_kh5?igsh=enpndDlwdXpzZXpv&utm_source=qr" target="_blank" class="social-icon instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span>انستغرام</span>
+                  </a>
+                  <a href="https://t.me/ah_kh5" target="_blank" class="social-icon telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                    <span>تيليجرام</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="notification" id="notification"></div>
+
+  <script>
+    const sheetURL = "https://script.google.com/macros/s/AKfycbxgkUuDLNsOiRX6Awg3jYEvnfeWo5zQ6sh7XRGa6ST4TpnW4AT8a-wRmdN7dumsTKdpvg/exec";
+    let sheetData = [];
+    let filteredData = [];
+    let currentPage = 1;
+    const itemsPerPage = 10;
+    let isLoading = false;
+
+    // إعداد الأحداث عند فتح الصفحة
+    document.addEventListener("DOMContentLoaded", () => {
+      // إعداد الأحداث للقائمة الجانبية
+      setupMenuEvents();
+      
+      // تحميل البيانات في الخلفية عند فتح الصفحة
+      loadData().then(() => {
+        console.log("تم تحميل البيانات بنجاح في الخلفية");
+      }).catch(e => {
+        console.error("حدث خطأ أثناء تحميل البيانات:", e);
+      });
+    });
+
+    // إعداد أحداث القائمة الجانبية
+    function setupMenuEvents() {
+      const floatingMenuBtn = document.getElementById("floatingMenuBtn");
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("overlay");
+      const menuLinks = document.querySelectorAll(".menu-link");
+
+      // تبديل القائمة الجانبية
+      floatingMenuBtn.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
+        overlay.classList.toggle("active");
+      });
+
+      // إغلاق القائمة عند النقر على التغطية
+      overlay.addEventListener("click", () => {
+        sidebar.classList.remove("active");
+        overlay.classList.remove("active");
+      });
+
+      // التنقل بين الصفحات
+      menuLinks.forEach(link => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+
+          // إزالة الكلاس النشط من جميع الروابط والصفحات
+          menuLinks.forEach(l => l.classList.remove("active"));
+          document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+
+          // إضافة الكلاس النشط للرابط والصفحة المحددة
+          link.classList.add("active");
+          const pageId = link.getAttribute("data-page");
+          document.getElementById(pageId).classList.add("active");
+
+          // إغلاق القائمة الجانبية في الشاشات الصغيرة
+          if (window.innerWidth <= 768) {
+            sidebar.classList.remove("active");
+            overlay.classList.remove("active");
+          }
+        });
+      });
+    }
+
+    // تحميل البيانات من قاعدة البيانات
+    async function loadData() {
+      try {
+        const response = await fetch(sheetURL);
+        sheetData = await response.json();
+        console.log("✅ البيانات تم تحميلها:", sheetData);
+        hideLoading();
+      } catch (e) {
+        hideLoading();
+        showNotification("حدث خطأ أثناء تحميل البيانات", "error");
+        console.error("Error loading data:", e);
+      }
+    }
+
+    // البحث بالمعدل والفرع
+    function searchByAvg() {
+      if (isLoading) return;
+      
+      // التأكد من أن البيانات قد تم تحميلها
+      if (!sheetData || sheetData.length === 0) {
+        showNotification("جاري تحميل البيانات، يرجى الانتظار قليلاً", "info");
+        return;
+      }
+
+      const avg = parseFloat(document.getElementById("avg").value);
+      const branch = document.getElementById("branch").value.trim();
+
+      if (isNaN(avg) || branch === "") {
+        showNotification("يرجى إدخال المعدل واختيار الفرع", "error");
+        return;
+      }
+
+      const headers = sheetData[0];
+      const rows = sheetData.slice(1);
+
+      filteredData = rows.filter(r => {
+        const rowBranch = (r[1] || "").trim();
+        const rowAvg = parseFloat(r[2]);
+        return rowBranch.includes(branch) && rowAvg <= avg;
+      });
+
+      displayResults(filteredData, headers);
+      updateResultsCount(filteredData.length);
+      showNotification(`تم العثور على ${filteredData.length} نتيجة`, "success");
+    }
+
+    // البحث بالاسم
+    function searchByName() {
+      if (isLoading) return;
+      
+      // التأكد من أن البيانات قد تم تحميلها
+      if (!sheetData || sheetData.length === 0) {
+        showNotification("جاري تحميل البيانات، يرجى الانتظار قليلاً", "info");
+        return;
+      }
+
+      const name = document.getElementById("uniName").value.trim().toLowerCase();
+
+      if (name === "") {
+        showNotification("يرجى إدخال اسم الجامعة أو الكلية", "error");
+        return;
+      }
+
+      const headers = sheetData[0];
+      const rows = sheetData.slice(1);
+
+      filteredData = rows.filter(r => (r[3] || "").toLowerCase().includes(name));
+
+      displayResults(filteredData, headers);
+      updateResultsCount(filteredData.length);
+      showNotification(`تم العثور على ${filteredData.length} نتيجة`, "success");
+    }
+
+    // عرض النتائج
+    function displayResults(results, headers) {
+      const resultDiv = document.getElementById("result");
+
+      if (results.length === 0) {
+        resultDiv.innerHTML = "<div class='no-results'><i class='fas fa-exclamation-circle'></i> لا توجد نتائج مطابقة</div>";
+        document.getElementById("exportBtn").style.display = "none";
+        return;
+      }
+
+      // عرض زر التصدير
+      document.getElementById("exportBtn").style.display = "flex";
+
+      let html = "<table><thead><tr>";
+      headers.forEach(h => html += `<th>${h}</th>`);
+      html += "</tr></thead><tbody>";
+
+      results.forEach(row => {
+        html += "<tr>";
+        row.forEach(cell => html += `<td>${cell}</td>`);
+        html += "</tr>";
+      });
+
+      html += "</tbody></table>";
+      resultDiv.innerHTML = html;
+    }
+
+    // عرض أرقام الصفحات
+    function renderPagination(totalItems) {
+      const totalPages = Math.ceil(totalItems / itemsPerPage);
+      const paginationDiv = document.getElementById("pagination");
+
+      if (totalPages <= 1) {
+        paginationDiv.innerHTML = "";
+        return;
+      }
+
+      let html = "";
+
+      // زر الصفحة السابقة
+      html += `<button class="page-btn" onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+                <i class="fas fa-chevron-right"></i>
+              </button>`;
+
+      // أرقام الصفحات
+      for (let i = 1; i <= totalPages; i++) {
+        if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+          html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+        } else if (i === currentPage - 2 || i === currentPage + 2) {
+          html += `<span>...</span>`;
+        }
+      }
+
+      // زر الصفحة التالية
+      html += `<button class="page-btn" onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+                <i class="fas fa-chevron-left"></i>
+              </button>`;
+
+      paginationDiv.innerHTML = html;
+    }
+
+    // تغيير الصفحة
+    function changePage(page) {
+      const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+      if (page < 1 || page > totalPages) return;
+
+      currentPage = page;
+      const headers = sheetData[0];
+      displayResults(filteredData, headers);
+
+      // التمرير إلى أعلى النتائج
+      document.getElementById("result").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // تحديث عدد النتائج
+    function updateResultsCount(count) {
+      document.getElementById("resultsCount").textContent = `${count} نتيجة`;
+    }
+
+    // حفظ النتائج كملف PDF
+    function exportResults() {
+      console.log("تم الضغط على زر حفظ النتائج");
+      if (filteredData.length === 0) {
+        showNotification("لا توجد نتائج لحفظها", "error");
+        return;
+      }
+      
+      console.log("عدد النتائج:", filteredData.length);
+      
+      // البدء مباشرة في إنشاء الملف
+
+      // الحصول على معلومات البحث
+      const avg = document.getElementById("avg").value;
+      const branch = document.getElementById("branch").value;
+      const searchType = avg && branch ? "بحث بالمعدل والفرع" : "بحث بالاسم";
+      const searchTerm = avg && branch ? `المعدل: ${avg}، الفرع: ${branch}` : document.getElementById("uniName").value;
+      
+      // الحصول على التاريخ الحالي
+      const today = new Date();
+      const dateStr = `${today.getFullYear()}/${today.getMonth() + 1}/${today.getDate()}`;
+      
+      // إنشاء محتوى HTML للملف PDF
+      const headers = sheetData[0];
+      let htmlContent = `
+        <!DOCTYPE html>
+        <html dir="rtl" lang="ar">
+        <head>
+          <meta charset="UTF-8">
+          <title>نتائج البحث الجامعي</title>
+          <style>
+            @page {
+              size: A4;
+              margin: 1cm;
+            }
+            
+            body {
+              font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+              direction: rtl;
+              margin: 0;
+              padding: 0;
+              color: #333;
+            }
+            
+            .header {
+              text-align: center;
+              padding: 20px 0;
+              border-bottom: 2px solid #1a73e8;
+              margin-bottom: 20px;
+            }
+            
+            .logo {
+              font-size: 24px;
+              font-weight: bold;
+              color: #1a73e8;
+              margin-bottom: 10px;
+            }
+            
+            .search-info {
+              margin: 15px 0;
+              font-size: 16px;
+            }
+            
+            .contact-info {
+              position: absolute;
+              left: 20px;
+              top: 20px;
+              font-size: 14px;
+              color: #666;
+            }
+            
+            table {
+              width: 100%;
+              border-collapse: collapse;
+              margin: 20px 0;
+            }
+            
+            th, td {
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: center;
+            }
+            
+            th {
+              background-color: #1a73e8;
+              color: white;
+              font-weight: bold;
+              font-size: 14px;
+              padding: 12px 8px;
+              text-align: center;
+              border: 1px solid #0d47a1;
+            }
+            
+            tr:nth-child(even) {
+              background-color: #f2f2f2;
+            }
+            
+            .footer {
+              text-align: center;
+              margin-top: 30px;
+              font-size: 14px;
+              color: #666;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="contact-info">للاستفسار تواصل ah_kh5@</div>
+          
+          <div class="header">
+            <div class="logo">منصة القبول الجامعي</div>
+            <div class="search-info">
+              <p><strong>نوع البحث:</strong> ${searchType}</p>
+              <p><strong>معايير البحث:</strong> ${searchTerm}</p>
+              <p><strong>التاريخ:</strong> ${dateStr}</p>
+            </div>
+          </div>
+          
+          <table>
+            <thead>
+              <tr>`;
+      
+      headers.forEach(header => {
+        htmlContent += `<th>${header}</th>`;
+      });
+      
+      htmlContent += `
+              </tr>
+            </thead>
+            <tbody>`;
+      
+      filteredData.forEach(row => {
+        htmlContent += "<tr>";
+        row.forEach(cell => {
+          htmlContent += `<td>${cell || "-"}</td>`;
+        });
+        htmlContent += "</tr>";
+      });
+      
+      htmlContent += `
+            </tbody>
+          </table>
+          
+          <div class="footer">
+            <p>تم إنشاء هذا التقرير بواسطة منصة القبول الجامعي</p>
+            <p>للاستفسار تواصل ah_kh5@</p>
+          </div>
+        </body>
+        </html>`;
+      
+      // التحقق من وجود مكتبة jsPDF
+      if (typeof window.jspdf === "undefined") {
+        showNotification("مكتبة إنشاء ملفات PDF غير متوفرة، يرجى تحديث الصفحة", "error");
+        return;
+      }
+      
+      // إنشاء محتوى HTML للطباعة
+      let printContent = `
+        <html dir="rtl" lang="ar">
+        <head>
+          <meta charset="UTF-8">
+          <title>نتائج البحث الجامعي</title>
+          <style>
+            @page {
+              size: A4;
+              margin: 1cm;
+            }
+            
+            body {
+              font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+              direction: rtl;
+              margin: 0;
+              padding: 0;
+              color: #333;
+            }
+            
+            .header {
+              text-align: center;
+              padding: 20px 0;
+              border-bottom: 2px solid #1a73e8;
+              margin-bottom: 20px;
+            }
+            
+            .logo {
+              font-size: 24px;
+              font-weight: bold;
+              color: #1a73e8;
+              margin-bottom: 10px;
+            }
+            
+            .search-info {
+              margin: 15px 0;
+              font-size: 16px;
+            }
+            
+            .contact-info {
+              position: absolute;
+              left: 20px;
+              top: 20px;
+              font-size: 14px;
+              color: #666;
+            }
+            
+            table {
+              width: 100%;
+              border-collapse: collapse;
+              margin: 20px 0;
+            }
+            
+            th, td {
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: center;
+            }
+            
+            th {
+              background-color: #1a73e8;
+              color: white;
+              font-weight: bold;
+              font-size: 14px;
+              padding: 12px 8px;
+              text-align: center;
+              border: 1px solid #0d47a1;
+            }
+            
+            tr:nth-child(even) {
+              background-color: #f2f2f2;
+            }
+            
+            .footer {
+              text-align: center;
+              margin-top: 30px;
+              font-size: 14px;
+              color: #666;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="contact-info">للاستفسار تواصل ah_kh5@</div>
+          
+          <div class="header">
+            <div class="logo">منصة القبول الجامعي</div>
+            <div class="search-info">
+              <p><strong>نوع البحث:</strong> ${searchType}</p>
+              <p><strong>معايير البحث:</strong> ${searchTerm}</p>
+              <p><strong>التاريخ:</strong> ${dateStr}</p>
+            </div>
+          </div>
+          
+          <table>
+            <thead>
+              <tr>`;
+      
+      headers.forEach(header => {
+        printContent += `<th>${header}</th>`;
+      });
+      
+      printContent += `
+              </tr>
+            </thead>
+            <tbody>`;
+      
+      filteredData.forEach(row => {
+        printContent += "<tr>";
+        row.forEach(cell => {
+          printContent += `<td>${cell || "-"}</td>`;
+        });
+        printContent += "</tr>";
+      });
+      
+      printContent += `
+            </tbody>
+          </table>
+          
+          <div class="footer">
+            <p>تم إنشاء هذا التقرير بواسطة منصة القبول الجامعي</p>
+            <p>للاستفسار تواصل ah_kh5@</p>
+          </div>
+        </body>
+        </html>`;
+      
+      // إنشاء نافذة جديدة للطباعة
+      console.log("جاري إنشاء نافذة الطباعة...");
+      const printWindow = window.open("", "_blank", "width=800,height=600");
+      
+      if (!printWindow) {
+        showNotification("الرجاء السماح بالنوافذ المنبثقة في متصفحك", "error");
+        return;
+      }
+      
+      printWindow.document.write(printContent);
+      printWindow.document.close();
+      
+      // انتظر قليلاً ثم اطبع
+      setTimeout(() => {
+        console.log("جاري استدعاء دالة الطباعة...");
+        printWindow.print();
+      }, 500);
+      
+
+    }
+
+    // إرسال نموذج الاتصال
+    function submitContactForm(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const subject = document.getElementById("subject").value;
+      const message = document.getElementById("message").value;
+
+      // في التطبيق الحقيقي، يجب إرسال هذه البيانات إلى الخادم
+      console.log("Contact Form Data:", { name, email, subject, message });
+
+      showNotification("تم إرسال رسالتك بنجاح، سنتواصل معك قريباً", "success");
+
+      // إعادة تعيين النموذج
+      event.target.reset();
+    }
+
+    // عرض رسالة إشعار
+    function showNotification(message, type = "info") {
+      const notification = document.getElementById("notification");
+      notification.textContent = message;
+      notification.className = `notification ${type}`;
+      notification.classList.add("show");
+
+      setTimeout(() => {
+        notification.classList.remove("show");
+      }, 3000);
+    }
+
+    // عرض مؤشر التحميل
+    function showLoading() {
+      isLoading = true;
+      document.getElementById("result").innerHTML = `
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>جاري تحميل البيانات...</p>
+        </div>
+      `;
+    }
+
+    // إخفاء مؤشر التحميل
+    function hideLoading() {
+      isLoading = false;
+    }
+  </script>
+</body>
+</html>
